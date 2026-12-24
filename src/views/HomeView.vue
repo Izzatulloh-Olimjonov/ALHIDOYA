@@ -461,9 +461,9 @@ watch(selectedDistrict, async (districtId) => {
       <div class="container nav-container">
 
         <RouterLink to="/" class="logo">
-  <span class="logo-symbol">۞</span>
-  <span>AL <strong>HIDOYA</strong></span>
-</RouterLink>
+          <span class="logo-symbol">۞</span>
+          <span>AL <strong>HIDOYA</strong></span>
+        </RouterLink>
 
         <button
           class="menu-toggle"
@@ -815,9 +815,9 @@ watch(selectedDistrict, async (districtId) => {
       <div class="container footer-content">
 
         <RouterLink to="/" class="logo footer-logo">
-  <span class="logo-symbol">۞</span>
-  <span>AL <strong>HIDOYA</strong></span>
-</RouterLink>
+          <span class="logo-symbol">۞</span>
+          <span>AL <strong>HIDOYA</strong></span>
+        </RouterLink>
 
         <p>Ilm. Iymon. Hidoyat.</p>
 
@@ -2949,113 +2949,6 @@ button, select {
 
   .menu-toggle {
     display: none !important;
-  }
-}
-
-/* MOBILE FOOTER — SAHIFA ENG PASTIDA */
-
-@media (max-width: 650px) {
-  .site-wrapper {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 0 !important;
-  }
-
-  .site-wrapper > main {
-    flex: 1 0 auto;
-  }
-
-  .site-wrapper > .footer {
-    flex-shrink: 0;
-    margin-top: auto;
-    padding-bottom: 25px;
-  }
-
-  .footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: 13px;
-  }
-
-  body {
-    padding-bottom: 90px !important;
-  }
-}
-
-@media (max-width: 650px) {
-  .site-wrapper > .footer {
-    padding-bottom: 5px !important;
-    margin-bottom: -15px !important;
-  }
-}
-
-/* AL HIDOYA SVG LOGO */
-
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 11px;
-  color: #c9a45c !important;
-}
-
-.logo-symbol {
-  width: 36px;
-  height: 36px;
-  display: block;
-  flex-shrink: 0;
-  color: #c9a45c;
-}
-
-.logo strong {
-  color: #c9a45c;
-}
-
-.footer-logo .logo-symbol {
-  width: 32px;
-  height: 32px;
-}
-
-@media (max-width: 650px) {
-  .logo-symbol {
-    width: 33px;
-    height: 33px;
-  }
-}
-
-/* AL HIDOYA ORIGINAL LOGO */
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #f5f0df !important;
-  text-decoration: none;
-}
-
-.logo-symbol {
-  font-family: "Amiri", serif;
-  font-size: 39px;
-  line-height: 1;
-  color: #c9a45c;
-  flex-shrink: 0;
-}
-
-.logo strong {
-  color: #c9a45c;
-  font-weight: 600;
-}
-
-.footer-logo .logo-symbol {
-  font-size: 34px;
-}
-
-@media (max-width: 650px) {
-  .logo-symbol {
-    font-size: 34px;
   }
 }
 </style>
