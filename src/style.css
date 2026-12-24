@@ -117,11 +117,12 @@ select:focus-visible {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  .logo {
-  color: #c9a45c !important;
-}
 }
 
+/* Logo rangi barcha qurilmalarda bir xil */
+.logo {
+  color: #c9a45c !important;
+}
 
 /* ===== MOBILE DESIGN ===== */
 @media (max-width: 650px) {
