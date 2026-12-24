@@ -126,7 +126,12 @@ function getEventName(day) {
 
       <div class="hijri-card">
 
-        <div class="hijri-decoration">۞</div>
+        <div class="hijri-decoration"><svg class="logo-symbol" viewBox="16 16 68 68" width="1em" height="1em"
+     fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+  <rect x="28" y="28" width="44" height="44" />
+  <rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)" />
+  <circle cx="50" cy="50" r="7" />
+</svg></div>
 
         <div class="hijri-date-top">
           <div class="hijri-icon">

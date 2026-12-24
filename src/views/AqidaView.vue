@@ -362,7 +362,12 @@ function nextLesson() {
         Islomiy bilimlar
       </RouterLink>
 
-      <div class="aqida-logo">۞ AL <strong>HIDOYA</strong></div>
+      <div class="aqida-logo"><svg class="logo-symbol" viewBox="16 16 68 68" width="1em" height="1em"
+     fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true">
+  <rect x="28" y="28" width="44" height="44" />
+  <rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)" />
+  <circle cx="50" cy="50" r="7" />
+</svg> AL <strong>HIDOYA</strong></div>
     </header>
 
     <section class="aqida-hero">
