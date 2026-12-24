@@ -461,7 +461,7 @@ watch(selectedDistrict, async (districtId) => {
       <div class="container nav-container">
 
         <RouterLink to="/" class="logo">
-          <span class="logo-symbol">۞</span>
+          <span class="logo-symbol">✧</span>
           <span>AL <strong>HIDOYA</strong></span>
         </RouterLink>
 
