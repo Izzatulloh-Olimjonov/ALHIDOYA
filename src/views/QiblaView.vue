@@ -74,8 +74,11 @@ function handleOrientation(event) {
 
   if (typeof event.webkitCompassHeading === 'number') {
     direction = event.webkitCompassHeading
-  } else if (typeof event.alpha === 'number') {
-    direction = (360 - event.alpha) % 360
+  } else if (
+    typeof event.alpha === 'number' &&
+    (event.absolute === true || event.type === 'deviceorientationabsolute')
+  ) {
+    direction = (360 - event.alpha + 360) % 360
   }
 
   if (direction !== null) {
@@ -94,8 +97,11 @@ async function startCompass() {
   }
 
   try {
-    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-      const permission = await DeviceOrientationEvent.requestPermission(true)
+    if (
+      typeof DeviceOrientationEvent.requestPermission === 'function'
+    ) {
+      const permission =
+        await DeviceOrientationEvent.requestPermission()
 
       if (permission !== 'granted') {
         sensorMessage.value = 'Kompasga ruxsat berilmadi.'
@@ -115,6 +121,7 @@ async function startCompass() {
 
     sensorMessage.value = 'Kompas sensori ma’lumotlari kutilmoqda...'
   } catch (e) {
+    console.error(e)
     sensorMessage.value = 'Kompasni ishga tushirib bo‘lmadi.'
   }
 }
@@ -176,12 +183,16 @@ onUnmounted(() => {
           <div
   class="qibla-needle"
   :style="{
-    transform: `translate(-50%, -50%) rotate(${qiblaAngle !== null && heading !== null ? qiblaAngle - heading : 0}deg)`
+    transform: `rotate(${qiblaAngle !== null && heading !== null
+      ? qiblaAngle - heading
+      : 0}deg)`
   }"
 >
-              <div class="needle-top"></div>
-              <div class="needle-bottom"></div>
-            </div>
+  <div class="needle-top"></div>
+  <div class="needle-bottom"></div>
+</div>
+
+<div class="compass-center">۞</div>
 
             <div class="compass-center">۞</div>
           </div>
@@ -397,7 +408,9 @@ onUnmounted(() => {
   top: 50%;
   width: 34px;
   height: 125px;
-  transform-origin: center;
+  translate: -50% -50%;
+  transform-origin: center center;
+  transition: transform .15s linear;
   z-index: 2;
 }
 
