@@ -5,7 +5,9 @@ import {
   Madhab
 } from 'adhan'
 
-const BASE_URL = '/namoz-api'
+const BASE_URL = import.meta.env.DEV
+  ? '/namoz-api'
+  : '/api/namoz-api'
 
 const fallbackDistrictIds = new Set([
   'UZB001D002', // Ulug'nor
