@@ -461,17 +461,7 @@ watch(selectedDistrict, async (districtId) => {
       <div class="container nav-container">
 
         <RouterLink to="/" class="logo">
-  <svg class="logo-symbol" viewBox="0 0 48 48" fill="none">
-    <rect
-      x="3" y="3" width="42" height="42" rx="11"
-      stroke="currentColor" stroke-width="1.5"
-    />
-    <path
-      d="M24 10 L27.5 20.5 L38 24 L27.5 27.5 L24 38
-         L20.5 27.5 L10 24 L20.5 20.5 Z"
-      fill="currentColor"
-    />
-  </svg>
+  <span class="logo-symbol">۞</span>
   <span>AL <strong>HIDOYA</strong></span>
 </RouterLink>
 
@@ -825,9 +815,9 @@ watch(selectedDistrict, async (districtId) => {
       <div class="container footer-content">
 
         <RouterLink to="/" class="logo footer-logo">
-          <span class="logo-symbol">۞</span>
-          <span>AL <strong>HIDOYA</strong></span>
-        </RouterLink>
+  <span class="logo-symbol">۞</span>
+  <span>AL <strong>HIDOYA</strong></span>
+</RouterLink>
 
         <p>Ilm. Iymon. Hidoyat.</p>
 
@@ -3034,6 +3024,38 @@ button, select {
   .logo-symbol {
     width: 33px;
     height: 33px;
+  }
+}
+
+/* AL HIDOYA ORIGINAL LOGO */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f0df !important;
+  text-decoration: none;
+}
+
+.logo-symbol {
+  font-family: "Amiri", serif;
+  font-size: 39px;
+  line-height: 1;
+  color: #c9a45c;
+  flex-shrink: 0;
+}
+
+.logo strong {
+  color: #c9a45c;
+  font-weight: 600;
+}
+
+.footer-logo .logo-symbol {
+  font-size: 34px;
+}
+
+@media (max-width: 650px) {
+  .logo-symbol {
+    font-size: 34px;
   }
 }
 </style>
