@@ -461,9 +461,19 @@ watch(selectedDistrict, async (districtId) => {
       <div class="container nav-container">
 
         <RouterLink to="/" class="logo">
-          <span class="logo-symbol">✧</span>
-          <span>AL <strong>HIDOYA</strong></span>
-        </RouterLink>
+  <svg class="logo-symbol" viewBox="0 0 48 48" fill="none">
+    <rect
+      x="3" y="3" width="42" height="42" rx="11"
+      stroke="currentColor" stroke-width="1.5"
+    />
+    <path
+      d="M24 10 L27.5 20.5 L38 24 L27.5 27.5 L24 38
+         L20.5 27.5 L10 24 L20.5 20.5 Z"
+      fill="currentColor"
+    />
+  </svg>
+  <span>AL <strong>HIDOYA</strong></span>
+</RouterLink>
 
         <button
           class="menu-toggle"
@@ -2991,6 +3001,39 @@ button, select {
   .site-wrapper > .footer {
     padding-bottom: 5px !important;
     margin-bottom: -15px !important;
+  }
+}
+
+/* AL HIDOYA SVG LOGO */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: #c9a45c !important;
+}
+
+.logo-symbol {
+  width: 36px;
+  height: 36px;
+  display: block;
+  flex-shrink: 0;
+  color: #c9a45c;
+}
+
+.logo strong {
+  color: #c9a45c;
+}
+
+.footer-logo .logo-symbol {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 650px) {
+  .logo-symbol {
+    width: 33px;
+    height: 33px;
   }
 }
 </style>
