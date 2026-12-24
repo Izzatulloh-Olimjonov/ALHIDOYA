@@ -68,16 +68,12 @@ function findLocation() {
   )
 }
 
-// Telefon aylanishini kuzatish
 function handleOrientation(event) {
   let direction = null
 
   if (typeof event.webkitCompassHeading === 'number') {
     direction = event.webkitCompassHeading
-  } else if (
-    typeof event.alpha === 'number' &&
-    (event.absolute === true || event.type === 'deviceorientationabsolute')
-  ) {
+  } else if (typeof event.alpha === 'number') {
     direction = (360 - event.alpha + 360) % 360
   }
 
@@ -110,18 +106,22 @@ async function startCompass() {
     }
 
     if (orientationHandler) {
-      window.removeEventListener('deviceorientation', orientationHandler)
-      window.removeEventListener('deviceorientationabsolute', orientationHandler)
+      window.removeEventListener(
+        'deviceorientation',
+        orientationHandler
+      )
     }
 
     orientationHandler = handleOrientation
 
-    window.addEventListener('deviceorientation', orientationHandler)
-    window.addEventListener('deviceorientationabsolute', orientationHandler)
+    window.addEventListener(
+      'deviceorientation',
+      orientationHandler
+    )
 
     sensorMessage.value = 'Kompas sensori ma’lumotlari kutilmoqda...'
   } catch (e) {
-    console.error(e)
+    console.error('Kompas xatosi:', e)
     sensorMessage.value = 'Kompasni ishga tushirib bo‘lmadi.'
   }
 }
@@ -183,9 +183,9 @@ onUnmounted(() => {
           <div
   class="qibla-needle"
   :style="{
-    transform: `rotate(${qiblaAngle !== null && heading !== null
+    rotate: `${qiblaAngle !== null && heading !== null
       ? qiblaAngle - heading
-      : 0}deg)`
+      : 0}deg`
   }"
 >
   <div class="needle-top"></div>
@@ -408,9 +408,11 @@ onUnmounted(() => {
   top: 50%;
   width: 34px;
   height: 125px;
-  translate: -50% -50%;
-  transform-origin: center center;
-  transition: transform .15s linear;
+  margin-left: -17px;
+  margin-top: -62.5px;
+  transform: none;
+  transform-origin: center;
+  transition: rotate .1s linear;
   z-index: 2;
 }
 
